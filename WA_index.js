@@ -2,7 +2,6 @@ const {
   default: makeWASocket,
   useMultiFileAuthState,
   DisconnectReason,
-  makeInMemoryStore,
   // generateLinkPreviewIfRequired, // Not used in this minimal example focus
   WAProto,
   fetchLatestBaileysVersion,
@@ -20,6 +19,7 @@ const onMessages = [];
 const onReadys = [];
 const config = require("./config"); // Your config.js
 const { Message, Image, Video, Audio } = require("./WA_lib/index"); // Your WA_lib
+const { makeMessageStore } = require("./WA_lib/store");
 const { welcomeDb } = require("./WA_plugins/sql/welcome"); // Your welcomeDB
 const JIDS = config.SUDO;
 const handlers = config.HANDLERS;
@@ -177,9 +177,7 @@ function onReady(obj, callback) { obj.callback = callback; onReadys.push(obj); }
 if (!fs.existsSync(SESSION_FOLDER_PATH)) {
   fs.mkdirSync(SESSION_FOLDER_PATH, { recursive: true });
 }
-const store = makeInMemoryStore({
-  logger: pino().child({ level: "silent", stream: "store" }),
-});
+const store = makeMessageStore();
 const chatStoreFilePath = path.join(SESSION_FOLDER_PATH, CHAT_STORE_FILENAME);
 if (fs.existsSync(chatStoreFilePath)) { /* ... load store ... */ }
 setInterval(() => { /* ... save store ... */ }, 10000);

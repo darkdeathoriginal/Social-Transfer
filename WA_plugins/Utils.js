@@ -1,5 +1,5 @@
 const { Module } = require('../WA_index');
-const simpleGit = require('simple-git');
+const { simpleGit } = require('simple-git');
 const Message = require('../WA_lib/Message');
 const git = simpleGit();
 
@@ -56,8 +56,8 @@ Module({ pattern: 'update', fromMe: true, desc: 'change profile picture', use: '
         }
 
         else if(match[1] == "start"){
-            await require("simple-git")().reset("hard",["HEAD"])
-            await require("simple-git")().pull()
+            await simpleGit().reset("hard",["HEAD"])
+            await simpleGit().pull()
             await m.send("Successfully updated. Please manually update npm modules if applicable!")
             process.exit(0); 
         }
